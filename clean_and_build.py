@@ -16,7 +16,6 @@ import json
 import math
 import os
 import re
-import shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, "assets")
@@ -181,27 +180,21 @@ def main():
     }
     dataset = {"meta": meta, "skills": records}
 
-    with open(os.path.join(ASSETS, "skills_clean.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(ASSETS, "skills_clean.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(dataset, f, ensure_ascii=False, indent=2)
-    with open(os.path.join(HERE, "data.js"), "w", encoding="utf-8") as f:
+    with open(os.path.join(HERE, "data.js"), "w", encoding="utf-8", newline="\n") as f:
         f.write("window.SKILLS_DATA = ")
         json.dump(dataset, f, ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
     with open(os.path.join(ASSETS, "skills_clean.csv"), "w",
               encoding="utf-8-sig", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["排名", "仓库", "Star", "类目", "适用人群", "来源", "主语言",
                     "许可证", "Fork", "安装命令", "描述", "链接", "最后更新"])
         for r in records:
             w.writerow([r["rank"], r["name"], r["stars"], r["category"], r["audience"],
                         r["source"], r["language"], r["license"], r["forks"],
                         r["install"], r["desc"], r["url"], r["updated_at"][:10]])
-
-    # archive the previous Top-500 page before overwriting index.html
-    old = os.path.join(HERE, "index.html")
-    archive = os.path.join(HERE, "top500_archive.html")
-    if os.path.exists(old) and not os.path.exists(archive):
-        shutil.copyfile(old, archive)
 
     with open(os.path.join(HERE, "styles.css"), "r", encoding="utf-8") as f:
         css = f.read()
@@ -210,7 +203,7 @@ def main():
     payload = json.dumps(dataset, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     assert "__INLINE_STYLES__" in tpl and "/*__DATA__*/" in tpl
     html = tpl.replace("__INLINE_STYLES__", css).replace("/*__DATA__*/", payload)
-    with open(old, "w", encoding="utf-8") as f:
+    with open(os.path.join(HERE, "index.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(html)
 
     cats = {}
@@ -222,7 +215,7 @@ def main():
     print("categories:", json.dumps(cats, ensure_ascii=False, sort_keys=True))
     print("whitelist added:", ", ".join(whitelist))
     print("index.html chars:", len(html))
-    print("outputs: assets/skills_clean.json, assets/skills_clean.csv, data.js, index.html, top500_archive.html")
+    print("outputs: assets/skills_clean.json, assets/skills_clean.csv, data.js, index.html")
 
 
 if __name__ == "__main__":

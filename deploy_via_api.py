@@ -33,14 +33,20 @@ BRANCH = "main"
 API = "https://api.github.com"
 R = f"/repos/{OWNER}/{REPO}"
 
-# 与最终版产物一致：只推送页面、数据、以及定时任务实际依赖的管线脚本。
+# 唯一部署清单 = 项目目录整理后的最终版产物（按用途分组）。
+# 脚本会把远端仓库同步为与 FILE_MAP 完全一致（自动删除多余文件），
+# 因此项目目录增删文件后，必须同步修改这里，否则下次部署会误删。
+# 读取统一用文本模式，部署到远端时换行符规范化为 LF。
 FILE_MAP = [
+    # 文档与仓库配置
     ("README.md", "README.md"),
+    (".gitignore", ".gitignore"),
+    # 页面：index.html 为 Pages 首页，内容映射自 static_data.html
     ("index.html", "static_data.html"),
     ("static_data.html", "static_data.html"),
-    ("static_data_full.html", "static_data_full.html"),
-    ("index_search.html", "index.html"),
-    ("top500_archive.html", "top500_archive.html"),
+    ("static_data_full.html", "static_data_full.html"),  # <noscript> 降级入口
+    ("index_search.html", "index.html"),                  # 交互式分类检索页
+    # 数据与核验产物
     ("data.js", "data.js"),
     ("assets/skills_clean.json", "assets/skills_clean.json"),
     ("assets/skills_clean.csv", "assets/skills_clean.csv"),
@@ -49,13 +55,13 @@ FILE_MAP = [
     ("assets/github_skills.json", "assets/github_skills.json"),
     ("assets/核验报告.md", "assets/核验报告.md"),
     ("assets/verification.json", "assets/verification.json"),
+    # 每周日自动刷新管线（定时任务依赖，勿删）
     ("build_dataset.py", "build_dataset.py"),
     ("refine_dataset.py", "refine_dataset.py"),
     ("clean_and_build.py", "clean_and_build.py"),
     ("build_static_page.py", "build_static_page.py"),
     ("catalog_template.html", "catalog_template.html"),
     ("styles.css", "styles.css"),
-    (".gitignore", ".gitignore"),
     ("deploy_via_api.py", "deploy_via_api.py"),
 ]
 

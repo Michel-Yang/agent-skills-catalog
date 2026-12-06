@@ -276,18 +276,18 @@ def main():
     }
 
     dataset = {"meta": meta, "skills": top}
-    with open(os.path.join(ASSETS, "skills_top500.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(ASSETS, "skills_top500.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(dataset, f, ensure_ascii=False, indent=2)
 
     # data.js for the standalone page (no fetch, works from file://)
-    with open(os.path.join(HERE, "data.js"), "w", encoding="utf-8") as f:
+    with open(os.path.join(HERE, "data.js"), "w", encoding="utf-8", newline="\n") as f:
         f.write("window.SKILLS_DATA = ")
         json.dump(dataset, f, ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
 
     csv_path = os.path.join(ASSETS, "skills_top500.csv")
     with open(csv_path, "w", encoding="utf-8-sig", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["排名", "仓库", "Star", "Fork", "Issue", "主语言", "许可证",
                     "自动分类", "Skill类Topic", "强相关", "创建日期", "最后更新", "描述", "链接"])
         for r in top:

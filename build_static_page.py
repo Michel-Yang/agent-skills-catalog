@@ -536,7 +536,7 @@ def main():
                       .replace("__CSS__", CSS)
                       .replace("__BODY__", "\n".join(p))
                       .replace("__SCRIPT__", SCRIPT))
-    with open(OUT, "w", encoding="utf-8") as fh:
+    with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(output)
 
     print(f"[OK] {OUT}")
