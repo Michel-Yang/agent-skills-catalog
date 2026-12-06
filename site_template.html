@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Agent Skills 相关仓库 · Star Top 500</title>
+<style>
+:root{
+  --paper:#e5e4db; --card:#fbfaf4; --ink:#191c18; --ink-2:#4c534a; --ink-3:#83897c;
+  --line:rgba(25,28,24,.2); --line-soft:rgba(25,28,24,.11);
+  --accent:#d8f24a; --accent-soft:rgba(216,242,74,.35);
+  --mono:ui-monospace,"SFMono-Regular","Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  --sans:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Songti SC","SimSun",Georgia,serif;
+  --gut:40px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:linear-gradient(rgba(25,28,24,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(25,28,24,.035) 1px,transparent 1px);
+  background-size:34px 34px;color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button,input,select{font-family:inherit;color:inherit;font-size:inherit}
+::selection{background:var(--accent);color:var(--ink)}
+.shell{max-width:1440px;margin:0 auto;padding:0 var(--gut)}
+
+/* masthead */
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0 14px;border-bottom:1px solid var(--ink);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);flex-wrap:wrap}
+.mast-brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600}
+.mast-mark{width:13px;height:13px;background:var(--accent);border:1px solid var(--ink);display:inline-block}
+.mast-meta{display:flex;gap:18px;flex-wrap:wrap}
+.mast-meta b{font-weight:600;color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;padding:38px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin:0 0 16px}
+h1{font-family:var(--serif);font-size:clamp(34px,4.6vw,60px);line-height:1.18;font-weight:700;margin:0 0 18px;letter-spacing:-.02em}
+.hl{background:var(--accent);padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.dek{max-width:660px;color:var(--ink-2);font-size:14px;margin:0 0 24px}
+.dek strong{color:var(--ink)}
+.stats{display:flex;gap:0;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:12px 26px 12px 0;margin-right:26px;border-right:1px solid var(--line-soft);min-width:118px}
+.stat:last-child{border-right:0}
+.stat .v{font-family:var(--mono);font-size:20px;font-weight:600;display:block;line-height:1.25}
+.stat .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+
+/* index panel */
+.index-panel{border:1px solid var(--ink);background:var(--card);padding:18px 18px 14px;align-self:start}
+.index-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:8px}
+.cat-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dotted var(--line-soft);cursor:pointer;font-size:12px}
+.cat-row:hover .cat-name{text-decoration:underline;text-decoration-color:var(--ink-3)}
+.cat-row .code{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);width:34px;flex:none}
+.cat-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat-row .n{font-family:var(--mono);font-size:10.5px;color:var(--ink-2)}
+.cat-row.active{background:var(--accent);margin:0 -8px;padding-left:8px;padding-right:8px}
+.cat-row.active .code,.cat-row.active .n{color:var(--ink)}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;background:var(--paper);background-image:linear-gradient(rgba(229,228,219,.96),rgba(229,228,219,.96))}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--ink);background:var(--card);padding:0 12px;height:36px;min-width:250px;flex:1;max-width:360px}
+.search input{border:0;outline:0;background:transparent;width:100%;font-size:13px}
+.search svg{flex:none;color:var(--ink-3)}
+select,.btn{height:36px;border:1px solid var(--ink);background:var(--card);padding:0 10px;font-size:12px;cursor:pointer}
+.btn{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.btn:hover{background:var(--accent)}
+.btn.primary{background:var(--accent)}
+.toggle{display:flex;align-items:center;gap:7px;height:36px;padding:0 11px;border:1px solid var(--line);font-size:12px;cursor:pointer;user-select:none;background:var(--card)}
+.toggle input{accent-color:var(--ink);cursor:pointer}
+.result-count{font-family:var(--mono);font-size:11px;color:var(--ink-2);margin-left:auto;white-space:nowrap}
+
+/* table */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);text-align:left;font-weight:500;padding:12px 10px 10px;border-bottom:1px solid var(--ink);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top;font-size:12.5px}
+tbody tr:hover{background:var(--card)}
+.c-rank{width:52px}.c-name{width:230px}.c-star{width:118px}.c-cat{width:104px}
+.c-lang{width:96px}.c-lic{width:92px}.c-upd{width:96px}
+.rank{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.rank.top{color:var(--ink);font-weight:700}
+.repo{font-family:var(--mono);font-size:12px;font-weight:600;word-break:break-all;display:block;line-height:1.45}
+.repo:hover{background:var(--accent)}
+.desc{color:var(--ink-2);font-size:11.5px;line-height:1.55;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.topics{margin-top:5px;display:flex;gap:4px;flex-wrap:wrap}
+.topic{font-family:var(--mono);font-size:9px;color:var(--ink-2);border:1px solid var(--line-soft);padding:0 4px;line-height:1.5}
+.topic.skill{background:var(--accent-soft);border-color:rgba(25,28,24,.25)}
+.star-num{font-family:var(--mono);font-size:12px;font-weight:600;display:block}
+.star-bar{height:3px;background:var(--line-soft);margin-top:5px;width:100%}
+.star-bar i{display:block;height:100%;background:var(--ink);min-width:2px}
+.cat-tag{font-size:11px;color:var(--ink-2)}
+.mono{font-family:var(--mono);font-size:11px;color:var(--ink-2)}
+.muted{color:var(--ink-3)}
+.empty{padding:60px 10px;text-align:center;color:var(--ink-3);font-family:var(--mono);font-size:12px}
+
+/* pager */
+.pager{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:20px 0 26px;border-bottom:1px solid var(--line)}
+.pg{min-width:32px;height:32px;padding:0 8px;border:1px solid var(--line);background:var(--card);font-family:var(--mono);font-size:11px;cursor:pointer}
+.pg:hover:not(:disabled){border-color:var(--ink)}
+.pg.cur{background:var(--accent);border-color:var(--ink);font-weight:700}
+.pg:disabled{opacity:.35;cursor:default}
+.pager .info{font-family:var(--mono);font-size:11px;color:var(--ink-2);margin-left:auto}
+
+/* footer */
+.foot{padding:24px 0 46px;color:var(--ink-2);font-size:11.5px;line-height:1.9}
+.foot h3{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:0 0 8px}
+.foot code{font-family:var(--mono);font-size:10.5px;background:var(--card);padding:1px 4px;border:1px solid var(--line-soft)}
+.foot ul{margin:6px 0 16px;padding-left:18px}
+
+@media(max-width:1000px){
+  .hero{grid-template-columns:1fr;gap:24px}
+  .index-panel{max-width:100%}
+  .c-lic,.c-upd{display:none}
+  .c-name{width:220px}
+}
+@media(max-width:680px){
+  :root{--gut:16px}
+  .c-cat,.c-lang{display:none}
+  .controls{position:static}
+  .result-count{margin-left:0;width:100%}
+  .stat{min-width:96px;padding-right:16px;margin-right:16px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="masthead">
+    <div class="mast-brand"><span class="mast-mark"></span>Agent Skills Archive / 技能档案</div>
+    <div class="mast-meta">
+      <span>数据源 <b>GitHub REST API</b></span>
+      <span>检索 <b id="mast-time">—</b></span>
+      <span>口径 <b>Star 降序</b></span>
+      <span>条目 <b>500</b></span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">CATALOGUE / LIVE INDEX</p>
+      <h1>GitHub <span class="hl">Agent Skills</span><br>Star 榜 · Top 500</h1>
+      <p class="dek" id="dek">—</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <aside class="index-panel">
+      <div class="index-head"><span>索引 / 自动分类</span><span id="cat-count">—</span></div>
+      <div id="cat-list"></div>
+    </aside>
+  </section>
+
+  <section class="controls">
+    <label class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg>
+      <input id="q" type="search" placeholder="搜索仓库名 / 描述 / Topic / 语言…" autocomplete="off">
+    </label>
+    <select id="sort" aria-label="排序">
+      <option value="stars_desc">Star 高 → 低</option>
+      <option value="stars_asc">Star 低 → 高</option>
+      <option value="forks_desc">Fork 高 → 低</option>
+      <option value="updated_desc">最近更新</option>
+      <option value="name_asc">名称 A → Z</option>
+    </select>
+    <select id="lang" aria-label="语言"><option value="">全部语言</option></select>
+    <select id="size" aria-label="每页条数">
+      <option value="25">25 / 页</option>
+      <option value="50" selected>50 / 页</option>
+      <option value="100">100 / 页</option>
+    </select>
+    <label class="toggle"><input type="checkbox" id="strong">仅明确含 Skill</label>
+    <button class="btn" id="reset">重置</button>
+    <button class="btn primary" id="export">导出 CSV</button>
+    <span class="result-count" id="count">—</span>
+  </section>
+
+  <section class="table-wrap">
+    <table>
+      <colgroup>
+        <col class="c-rank"><col class="c-name"><col class="c-star"><col class="c-cat">
+        <col class="c-lang"><col class="c-lic"><col><col class="c-upd">
+      </colgroup>
+      <thead><tr>
+        <th>#</th><th>仓库 / 描述</th><th>Star</th><th>分类</th>
+        <th>语言</th><th>许可</th><th>Topic</th><th>更新</th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="empty" id="empty" style="display:none">没有匹配的仓库，请调整筛选条件。</div>
+  </section>
+
+  <nav class="pager" id="pager"></nav>
+
+  <footer class="foot">
+    <h3>数据口径 / Methodology</h3>
+    <ul id="method"></ul>
+    <p>本页为静态快照，所有 Star、Fork、更新时间均来自 GitHub API 检索时的返回值，不会自动刷新。分类为基于 topics 与描述的启发式自动归类，非 GitHub 官方分类，边界仓库可能误判；「明确含 Skill」仅表示名称/描述含 skill，不等于质量认证。点击仓库名跳转 GitHub 原始页面。</p>
+  </footer>
+
+</div>
+
+<script>
+const DATA = /*__DATA__*/;
+const SKILLS = DATA.skills || [];
+const META = DATA.meta || {};
+
+const state = { q:'', category:'', language:'', sort:'stars_desc', size:50, page:1, strong:false };
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n||0).toLocaleString('en-US');
+const shortDate = s => (s||'').slice(0,10);
+
+const CATS = (() => {
+  const m = new Map();
+  SKILLS.forEach(s => m.set(s.category, (m.get(s.category)||0)+1));
+  return [...m.entries()].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0],'zh'));
+})();
+const LANGS = (() => {
+  const m = new Map();
+  SKILLS.forEach(s => { if(s.language) m.set(s.language,(m.get(s.language)||0)+1); });
+  return [...m.entries()].sort((a,b) => b[1]-a[1]).slice(0,24);
+})();
+const MAXSTAR = Math.max(...SKILLS.map(s=>s.stars), 1);
+const logMin = Math.log10(Math.min(...SKILLS.map(s=>s.stars||1)));
+const logMax = Math.log10(MAXSTAR);
+const barPct = st => Math.max(4, Math.round(((Math.log10(Math.max(st,1))-logMin)/(logMax-logMin||1))*100));
+
+const SORTS = {
+  stars_desc:(a,b)=>b.stars-a.stars||a.name.localeCompare(b.name),
+  stars_asc:(a,b)=>a.stars-b.stars||a.name.localeCompare(b.name),
+  forks_desc:(a,b)=>b.forks-a.forks||b.stars-a.stars,
+  updated_desc:(a,b)=>(b.updated_at||'').localeCompare(a.updated_at||''),
+  name_asc:(a,b)=>a.name.localeCompare(b.name)
+};
+
+function filtered(){
+  const q = state.q.trim().toLowerCase();
+  let out = SKILLS.filter(s => {
+    if(state.category && s.category!==state.category) return false;
+    if(state.language && s.language!==state.language) return false;
+    if(state.strong && !s.strong_match) return false;
+    if(q){
+      const hay = (s.name+' '+(s.description||'')+' '+(s.topics||[]).join(' ')+' '+(s.language||'')+' '+s.category).toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  return out.sort(SORTS[state.sort]);
+}
+
+function init(){
+  $('mast-time').textContent = (META.retrieved_at||'').split(' ')[0] || '—';
+  $('dek').innerHTML = '按 <strong>Star 数降序</strong>收录 <strong>'+SKILLS.length+' 个</strong>与 Agent Skills 相关的 GitHub 仓库，来自 '+Object.keys(META.query_totals||{}).length+' 组检索式合并去重后的候选池（共 '+fmt(META.unique_pool||0)+' 个仓库）。星数为检索时实时值。<strong>提示：</strong>GitHub topic 由维护者自行标注，按 Star 排序会带入少量仅打标签的高星项目，可用「仅明确含 Skill」收窄。';
+  const top = SKILLS[0]||{}, last = SKILLS[SKILLS.length-1]||{};
+  const stats = [
+    ['收录条目', SKILLS.length],
+    ['最高 Star', fmt(top.stars||0)],
+    ['第 500 名', fmt(last.stars||0)],
+    ['明确含 Skill', SKILLS.filter(s=>s.strong_match).length],
+    ['自动分类', CATS.length]
+  ];
+  $('stats').innerHTML = stats.map(([k,v])=>'<div class="stat"><span class="v">'+v+'</span><span class="k">'+k+'</span></div>').join('');
+  $('cat-count').textContent = CATS.length + ' 类';
+  $('cat-list').innerHTML = CATS.map(([c,n],i)=>
+    '<div class="cat-row" data-cat="'+esc(c)+'"><span class="code">C-'+String(i+1).padStart(2,'0')+'</span><span class="cat-name">'+esc(c)+'</span><span class="n">'+n+'</span></div>'
+  ).join('');
+  $('cat-list').addEventListener('click', e => {
+    const row = e.target.closest('.cat-row'); if(!row) return;
+    state.category = state.category===row.dataset.cat ? '' : row.dataset.cat;
+    state.page = 1; render();
+  });
+  $('lang').innerHTML = '<option value="">全部语言</option>' + LANGS.map(([l,n])=>'<option value="'+esc(l)+'">'+esc(l)+' ('+n+')</option>').join('');
+
+  let timer;
+  $('q').addEventListener('input', e => { clearTimeout(timer); timer=setTimeout(()=>{state.q=e.target.value;state.page=1;render();},160); });
+  $('sort').addEventListener('change', e=>{state.sort=e.target.value;state.page=1;render();});
+  $('lang').addEventListener('change', e=>{state.language=e.target.value;state.page=1;render();});
+  $('size').addEventListener('change', e=>{state.size=+e.target.value;state.page=1;render();});
+  $('strong').addEventListener('change', e=>{state.strong=e.target.checked;state.page=1;render();});
+  $('reset').addEventListener('click', ()=>{
+    Object.assign(state,{q:'',category:'',language:'',sort:'stars_desc',size:50,page:1,strong:false});
+    $('q').value='';$('sort').value='stars_desc';$('lang').value='';$('size').value='50';$('strong').checked=false;
+    render();
+  });
+  $('export').addEventListener('click', exportCSV);
+
+  const qt = META.query_totals||{};
+  $('method').innerHTML =
+    '<li>检索时间：<code>'+esc(META.retrieved_at||'')+'</code>；接口：<code>'+esc(META.source||'')+'</code></li>' +
+    '<li>候选池：'+Object.entries(qt).map(([q,n])=>'<code>'+esc(q)+'</code> '+fmt(n)+' 条').join('；')+'</li>' +
+    '<li>合并去重后共 <b>'+fmt(META.unique_pool||0)+'</b> 个仓库，按 <code>stargazers_count</code> 降序取前 500。</li>' +
+    '<li><b>相关性提示</b>：「明确含 Skill」= 仓库名或描述含 <code>skill</code>（客观可复现）；其余条目仅靠 topic 命中，其中含少量蹭标签的高星项目，建议人工确认。</li>';
+  render();
+}
+
+function render(){
+  const rows = filtered();
+  const pages = Math.max(1, Math.ceil(rows.length/state.size));
+  if(state.page>pages) state.page = pages;
+  const start = (state.page-1)*state.size;
+  const pageRows = rows.slice(start, start+state.size);
+
+  $('count').textContent = '筛选结果 '+fmt(rows.length)+' 条 / 共 '+SKILLS.length+' 条';
+  document.querySelectorAll('.cat-row').forEach(el=>el.classList.toggle('active', el.dataset.cat===state.category));
+  $('empty').style.display = rows.length ? 'none' : 'block';
+
+  $('tbody').innerHTML = pageRows.map(s => {
+    const showTopics = (s.topics||[]).slice(0,4);
+    const extra = Math.max(0,(s.topics||[]).length-showTopics.length);
+    return '<tr>'+
+      '<td><span class="rank'+(s.rank<=10?' top':'')+'">'+String(s.rank).padStart(3,'0')+'</span></td>'+
+      '<td><a class="repo" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+'</a>'+
+          (s.description?'<div class="desc">'+esc(s.description)+'</div>':'')+'</td>'+
+      '<td><span class="star-num">'+fmt(s.stars)+'</span><div class="star-bar"><i style="width:'+barPct(s.stars)+'%"></i></div></td>'+
+      '<td><span class="cat-tag">'+esc(s.category)+'</span></td>'+
+      '<td><span class="mono">'+esc(s.language||'—')+'</span></td>'+
+      '<td><span class="mono">'+esc(s.license||'—')+'</span></td>'+
+      '<td><div class="topics">'+showTopics.map(t=>'<span class="topic'+((s.skill_topics||[]).includes(t)?' skill':'')+'">'+esc(t)+'</span>').join('')+(extra?'<span class="topic">+'+extra+'</span>':'')+'</div></td>'+
+      '<td><span class="mono muted">'+esc(shortDate(s.updated_at))+'</span></td>'+
+    '</tr>';
+  }).join('');
+
+  // pager
+  const win = [];
+  let a = Math.max(1,state.page-2), b = Math.min(pages,a+4); a = Math.max(1,b-4);
+  for(let i=a;i<=b;i++) win.push(i);
+  const btn = (label,p,dis,cur) => '<button class="pg'+(cur?' cur':'')+'" data-p="'+p+'"'+(dis?' disabled':'')+'>'+label+'</button>';
+  $('pager').innerHTML =
+    btn('«',state.page-1,state.page===1,false) +
+    (a>1 ? btn('1',1,false,false)+'<span class="mono muted">…</span>' : '') +
+    win.map(i=>btn(i,i,false,i===state.page)).join('') +
+    (b<pages ? '<span class="mono muted">…</span>'+btn(String(pages),pages,false,false) : '') +
+    btn('»',state.page+1,state.page===pages,false) +
+    '<span class="info">第 '+fmt(start+1)+'–'+fmt(Math.min(start+state.size,rows.length))+' 条 / 共 '+fmt(rows.length)+' 条 · 第 '+state.page+'/'+pages+' 页</span>';
+  $('pager').querySelectorAll('.pg').forEach(el=>el.addEventListener('click',()=>{
+    state.page = +el.dataset.p; render(); window.scrollTo({top:0,behavior:'smooth'});
+  }));
+}
+
+function exportCSV(){
+  const rows = filtered();
+  const head = ['排名','仓库','Star','Fork','Issue','主语言','许可证','自动分类','Skill类Topic','强相关','创建日期','最后更新','描述','链接'];
+  const q = v => '"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const body = rows.map(s=>[s.rank,s.name,s.stars,s.forks,s.issues,s.language,s.license,s.category,
+    (s.skill_topics||[]).join(';'),s.strong_match?'是':'否',shortDate(s.created_at),shortDate(s.updated_at),
+    s.description,s.url].map(q).join(',')).join('\r\n');
+  const blob = new Blob(['\ufeff'+head.map(q).join(',')+'\r\n'+body],{type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'github_agent_skills_top500_'+(state.category||'all')+'.csv';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+init();
+</script>
+</body>
+</html>

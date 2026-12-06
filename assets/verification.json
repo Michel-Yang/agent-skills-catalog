@@ -1,0 +1,225 @@
+{
+  "retrieved_at": "2026-12-06 08:34 (UTC+8)",
+  "items": [
+    {
+      "name": "anthropics/skills",
+      "claimed_stars": "约20万+",
+      "exists": true,
+      "actual_stars": 204772,
+      "status": "ok",
+      "url": "https://github.com/anthropics/skills",
+      "description": "Public repository for Agent Skills",
+      "archived": false,
+      "updated_at": "2026-12-06T00:32:30Z"
+    },
+    {
+      "name": "obra/superpowers",
+      "claimed_stars": "约26万",
+      "exists": true,
+      "actual_stars": 333326,
+      "status": "ok",
+      "url": "https://github.com/obra/superpowers",
+      "description": "An agentic skills framework & software development methodology that works.",
+      "archived": false,
+      "updated_at": "2026-12-06T00:33:23Z"
+    },
+    {
+      "name": "ComposioHQ/awesome-claude-skills",
+      "claimed_stars": "约8万",
+      "exists": true,
+      "actual_stars": 81061,
+      "status": "ok",
+      "url": "https://github.com/ComposioHQ/awesome-claude-skills",
+      "description": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows",
+      "archived": false,
+      "updated_at": "2026-12-05T23:58:26Z"
+    },
+    {
+      "name": "VoltAgent/awesome-agent-skills",
+      "claimed_stars": "约2.9万",
+      "exists": true,
+      "actual_stars": 37839,
+      "status": "ok",
+      "url": "https://github.com/VoltAgent/awesome-agent-skills",
+      "description": "A curated collection of 1000+ agent skills from official dev teams and the community, compatible with Claude Code, Codex, Gemini CLI, Cursor, and more.",
+      "archived": false,
+      "updated_at": "2026-12-06T00:31:13Z"
+    },
+    {
+      "name": "sickn33/antigravity-awesome-skills",
+      "claimed_stars": "约4.3万",
+      "exists": true,
+      "actual_stars": 50883,
+      "status": "ok",
+      "url": "https://github.com/sickn33/antigravity-awesome-skills",
+      "description": "3,000+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CL",
+      "archived": false,
+      "updated_at": "2026-12-06T00:10:15Z"
+    },
+    {
+      "name": "hesreallyhim/awesome-claude-code",
+      "claimed_stars": "约5.1万",
+      "exists": true,
+      "actual_stars": 59455,
+      "status": "ok",
+      "url": "https://github.com/hesreallyhim/awesome-claude-code",
+      "description": "A hand-picked collection of the finest of resources for the most awesome of agents, Claude Code, the undisputed champion of coding companions, from the unstoppa",
+      "archived": false,
+      "updated_at": "2026-12-06T00:28:33Z"
+    },
+    {
+      "name": "addyosmani/agent-skills",
+      "claimed_stars": "约12万",
+      "exists": true,
+      "actual_stars": 122886,
+      "status": "ok",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "description": "Production-grade engineering skills for AI coding agents.",
+      "archived": false,
+      "updated_at": "2026-12-06T00:29:56Z"
+    },
+    {
+      "name": "alirezarezvani/claude-skills",
+      "claimed_stars": "约3万",
+      "exists": true,
+      "actual_stars": 30946,
+      "status": "ok",
+      "url": "https://github.com/alirezarezvani/claude-skills",
+      "description": "410 Claude Code skills & agent skills & plugins (120+ Agents, custom commands, 410+ skills, customizable references, scripts)for Claude Code, Codex, Gemini CLI,",
+      "archived": false,
+      "updated_at": "2026-12-05T23:51:59Z"
+    },
+    {
+      "name": "multica-ai/andrej-karpathy-skills",
+      "claimed_stars": "约15.6万",
+      "exists": true,
+      "actual_stars": 238778,
+      "status": "ok",
+      "url": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "description": "A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitfalls.",
+      "archived": false,
+      "updated_at": "2026-12-06T00:26:29Z"
+    },
+    {
+      "name": "jezweb/claude-skills",
+      "claimed_stars": "约1.1千",
+      "exists": true,
+      "actual_stars": 1134,
+      "status": "ok",
+      "url": "https://github.com/jezweb/claude-skills",
+      "description": "Skills for Claude Code CLI such as full stack dev Cloudflare, React, Tailwind v4, and AI integrations.",
+      "archived": false,
+      "updated_at": "2026-12-05T21:48:38Z"
+    },
+    {
+      "name": "mvanhorn/last30days-skill",
+      "claimed_stars": "约7.7万",
+      "exists": true,
+      "actual_stars": 81067,
+      "status": "ok",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
+      "archived": false,
+      "updated_at": "2026-12-06T00:13:54Z"
+    },
+    {
+      "name": "k-dense-ai/scientific-agent-skills",
+      "claimed_stars": "约5.9万",
+      "exists": true,
+      "actual_stars": 59662,
+      "status": "ok",
+      "url": "https://github.com/k-dense-ai/scientific-agent-skills",
+      "description": "Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by 250,000+ scientists worldwide. 177 ready-to-use validated skills plus 1",
+      "archived": false,
+      "updated_at": "2026-12-05T23:46:28Z"
+    },
+    {
+      "name": "coreyhaines31/marketingskills",
+      "claimed_stars": "约4.3万",
+      "exists": true,
+      "actual_stars": 64573,
+      "status": "ok",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "description": "Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.",
+      "archived": false,
+      "updated_at": "2026-12-06T00:16:18Z"
+    },
+    {
+      "name": "mohitagw15856/pm-claude-skills",
+      "claimed_stars": "约1.6千",
+      "exists": true,
+      "actual_stars": 1644,
+      "status": "ok",
+      "url": "https://github.com/mohitagw15856/pm-claude-skills",
+      "description": "1,310 professional Agent Skills for Claude, Claude Duet, ChatGPT, Gemini, Cursor & Codex: PRDs, postmortems, leases, medical bills, payroll checks, morning brie",
+      "archived": false,
+      "updated_at": "2026-12-05T22:11:11Z"
+    },
+    {
+      "name": "JuliusBrussee/caveman",
+      "claimed_stars": "约9.5万",
+      "exists": true,
+      "actual_stars": 125087,
+      "status": "ok",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "description": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "archived": false,
+      "updated_at": "2026-12-06T00:23:07Z"
+    },
+    {
+      "name": "Graphify-Labs/graphify",
+      "claimed_stars": "约10万",
+      "exists": true,
+      "actual_stars": 157432,
+      "status": "ok",
+      "url": "https://github.com/Graphify-Labs/graphify",
+      "description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini",
+      "archived": false,
+      "updated_at": "2026-12-06T00:33:56Z"
+    },
+    {
+      "name": "vercel-labs/skills",
+      "claimed_stars": "约4.1万",
+      "exists": true,
+      "actual_stars": 42480,
+      "status": "ok",
+      "url": "https://github.com/vercel-labs/skills",
+      "description": "The open agent skills tool - npx skills",
+      "archived": false,
+      "updated_at": "2026-12-06T00:27:51Z"
+    },
+    {
+      "name": "simonw/claude-skills",
+      "claimed_stars": "约900",
+      "exists": true,
+      "actual_stars": 931,
+      "status": "ok",
+      "url": "https://github.com/simonw/claude-skills",
+      "description": "The contents of /mnt/skills in Claude's code interpreter environment",
+      "archived": false,
+      "updated_at": "2026-11-25T20:54:50Z"
+    },
+    {
+      "name": "AvdLee/xcode-build-optimization-agent-skill",
+      "claimed_stars": "约1.3千",
+      "exists": true,
+      "actual_stars": 1284,
+      "status": "ok",
+      "url": "https://github.com/AvdLee/xcode-build-optimization-agent-skill",
+      "description": "An Agent Skill helping you to optimize Xcode incremental and clean builds by running benchmarks and optimizing build settings.",
+      "archived": false,
+      "updated_at": "2026-12-05T07:43:33Z"
+    },
+    {
+      "name": "duckdb/duckdb-skills",
+      "claimed_stars": "约7.2千",
+      "exists": true,
+      "actual_stars": 628,
+      "status": "ok",
+      "url": "https://github.com/duckdb/duckdb-skills",
+      "description": "",
+      "archived": false,
+      "updated_at": "2026-12-05T15:36:06Z"
+    }
+  ]
+}

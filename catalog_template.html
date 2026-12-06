@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="creative-medium" content="interactive-prototype">
+<title>GitHub 热门 Agent Skills 清单 · 分类检索</title>
+<style>
+__INLINE_STYLES__
+
+/* ---- 本版检索页新增样式（沿用原压缩包的视觉变量） ---- */
+.opt-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px;font-family:var(--mono);font-size:10.5px;color:var(--ink-3)}
+.opt-row label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.opt-row input[type=checkbox]{accent-color:var(--ink);cursor:pointer}
+.opt-row select{height:26px;border:1px solid var(--line);background:var(--card);font-family:var(--mono);font-size:10.5px;color:var(--ink-2);padding:0 6px;cursor:pointer}
+.swatches{display:inline-flex;gap:4px}
+.sw{width:16px;height:16px;border:1px solid var(--ink);cursor:pointer;padding:0;display:inline-block}
+.sw.is-active{outline:2px solid var(--ink);outline-offset:2px}
+.index-panel{max-height:560px;overflow-y:auto;scrollbar-width:thin}
+.grid{padding-bottom:18px}
+.meta-row{display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-family:var(--mono);font-size:9px;color:var(--ink-3)}
+.topic{border:1px solid var(--line-soft);padding:0 4px;line-height:1.6}
+.topic.skill{background:var(--accent-soft);border-color:var(--line)}
+.src-badge{margin-left:auto;border:1px solid var(--line-soft);padding:0 5px;line-height:1.6;white-space:nowrap}
+.src-badge.orig{background:var(--accent-soft);color:var(--ink)}
+.install-hint{font-family:var(--mono);font-size:9px;color:var(--ink-3);margin-top:-6px}
+.pager{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:0 0 48px}
+.pg{min-width:32px;height:32px;padding:0 8px;border:1px solid var(--line);background:var(--card);font-family:var(--mono);font-size:11px;cursor:pointer}
+.pg:hover:not(:disabled){border-color:var(--ink)}
+.pg.cur{background:var(--accent);border-color:var(--ink);font-weight:600}
+.pg:disabled{opacity:.35;cursor:default}
+.pager .info{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--ink-3)}
+.method-line{font-family:var(--sans);font-size:12px;line-height:1.9;color:var(--ink-2);margin-top:10px;max-width:900px}
+.method-line b{color:var(--ink);font-weight:500}
+@media(max-width:640px){.opt-row{gap:10px}.pager .info{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="shell" id="shell" data-density="标准">
+
+  <header class="masthead">
+    <div class="mast-brand"><span class="mast-mark"></span>Agent Skills Archive / 技能档案</div>
+    <div class="mast-meta">
+      <span>数据源 <b>GitHub API</b></span>
+      <span>检索 <b id="mast-time">—</b></span>
+      <span>类目 <b id="mast-cats">—</b></span>
+      <span>条目 <b id="mast-total">—</b></span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">CATALOGUE 2026 / 精选索引</p>
+      <h1>GitHub 热门<span class="line-2"><span class="mark-hl">Agent Skills</span></span></h1>
+      <p class="dek" id="dek">—</p>
+      <div class="hero-meta" id="hero-meta"></div>
+    </div>
+    <aside class="index-panel" aria-label="按类目索引">
+      <div class="index-head"><span>索引 / Index</span><span>条数</span></div>
+      <div id="idx-list"></div>
+      <div class="idx-total"><span>合计</span><b id="idx-total">—</b></div>
+    </aside>
+  </section>
+
+  <div class="controls">
+    <div class="control-grid">
+      <label class="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke-linecap="square"/></svg>
+        <input id="q" type="search" placeholder="搜仓库名、用途、类目或安装命令…" aria-label="搜索技能" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <div class="select-wrap"><select id="audience" aria-label="按适用人群筛选"></select></div>
+      <div class="select-wrap"><select id="source" aria-label="按数据来源筛选"></select></div>
+      <div class="select-wrap"><select id="sort" aria-label="排序方式"></select></div>
+    </div>
+    <div class="chip-row" id="chips"></div>
+    <div class="opt-row">
+      <span>标记色</span>
+      <span class="swatches" id="swatches"></span>
+      <label><input type="checkbox" id="showInstall" checked>显示安装命令</label>
+      <label>密度 <select id="density"><option>标准</option><option>紧凑</option></select></label>
+      <label>每页 <select id="pageSize"><option>24</option><option>48</option><option>96</option></select></label>
+      <span id="opt-info"></span>
+    </div>
+  </div>
+
+  <div class="result-bar">
+    <span>检索结果 <b id="res-count">—</b> 条 / 共 <b id="res-total">—</b> 条</span>
+    <button class="reset" id="reset">清除筛选</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <nav class="pager" id="pager"></nav>
+
+  <footer class="footer">
+    <p><b>数据口径</b>　<span id="foot-method">—</span></p>
+    <p><b>Archive</b>　单文件 · 零外部依赖 · 离线可用　|　点击仓库名跳转 GitHub</p>
+  </footer>
+</div>
+
+<script>
+const DATA = /*__DATA__*/;
+const SKILLS = DATA.skills || [];
+const META = DATA.meta || {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n||0).toLocaleString('en-US');
+
+const CATS = (() => {
+  const m = new Map();
+  SKILLS.forEach(s => m.set(s.category,(m.get(s.category)||0)+1));
+  return [...m.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'zh'))
+    .map(([name,count],i)=>({name,count,code:'C-'+String(i+1).padStart(2,'0')}));
+})();
+const CAT_CODE = Object.fromEntries(CATS.map(c=>[c.name,c.code]));
+const AUDIENCES = (() => {
+  const m = new Map();
+  SKILLS.forEach(s=>m.set(s.audience,(m.get(s.audience)||0)+1));
+  return [...m.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'zh')).map(([x])=>x);
+})();
+const SOURCES = ['全部', ...new Set(SKILLS.map(s=>s.source))];
+const SORTS = {
+  '星数 高→低':(a,b)=>b.stars-a.stars||a.name.localeCompare(b.name),
+  '星数 低→高':(a,b)=>a.stars-b.stars||a.name.localeCompare(b.name),
+  '名称 A→Z':(a,b)=>a.name.localeCompare(b.name),
+  '按类目归并':(a,b)=>CAT_CODE[a.category].localeCompare(CAT_CODE[b.category])||b.stars-a.stars,
+  '最近更新':(a,b)=>(b.updated_at||'').localeCompare(a.updated_at||'')
+};
+const THEMES = [
+  {name:'荧光黄',accent:'#d8f24a',soft:'rgba(216,242,74,.35)'},
+  {name:'雾蓝',accent:'#8fb8f0',soft:'rgba(143,184,240,.35)'},
+  {name:'暖橙',accent:'#f2b179',soft:'rgba(242,177,121,.35)'}
+];
+
+const state = {q:'',category:'全部',audience:'全部',source:'全部',sort:'星数 高→低',
+               showInstall:true,page:1,pageSize:24,density:'标准',theme:0};
+
+function filtered(){
+  const q = state.q.trim().toLowerCase();
+  return SKILLS.filter(s=>{
+    if(state.category!=='全部' && s.category!==state.category) return false;
+    if(state.audience!=='全部' && s.audience!==state.audience) return false;
+    if(state.source!=='全部' && s.source!==state.source) return false;
+    if(q){
+      const hay=[s.name,s.desc,s.audience,s.category,s.install,s.language,(s.topics||[]).join(' ')].join(' ').toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  }).sort(SORTS[state.sort]);
+}
+
+function init(){
+  $('mast-time').textContent=(META.retrieved_at||'').split(' ')[0]||'—';
+  $('mast-cats').textContent=CATS.length+' 类';
+  $('mast-total').textContent=SKILLS.length;
+  $('idx-total').textContent=String(SKILLS.length).padStart(2,'0');
+  const orig=SKILLS.filter(s=>s.source==='原清单精选').length;
+  $('dek').innerHTML='这里收录 <strong>'+SKILLS.length+' 个</strong>已去除 topic 蹭标签噪声的开源技能仓库，按 <strong>'+CATS.length+' 个类目</strong>编排：从官方格式范本、方法论框架，到工程实战、调研分析与单点提效工具。点击左侧类目索引或下方标签即可按分类检索。';
+  $('hero-meta').innerHTML=[
+    '共 '+SKILLS.length+' 条', CATS.length+' 个类目', '原清单精选 '+orig+' 条',
+    '已剔除 '+fmt(META.removed_noise||0)+' 条噪声', '全部开源免费'
+  ].map(x=>'<span>'+x+'</span>').join('');
+  $('foot-method').innerHTML='检索时间 <b>'+esc(META.retrieved_at||'')+'</b>；'+esc(META.clean_rule||'')+
+    ' 分类沿用原压缩包类目体系做自动归类，边界仓库可能误判；检索新增条目的安装命令为通用参考，请以仓库 README 为准。Star 为检索时实时值。';
+
+  $('idx-list').innerHTML=CATS.map(c=>
+    '<button class="idx-row" data-cat="'+esc(c.name)+'"><span class="idx-code">'+c.code+'</span>'+
+    '<span class="idx-name">'+esc(c.name)+'</span><span class="idx-count">'+String(c.count).padStart(2,'0')+'</span></button>').join('');
+  $('idx-list').addEventListener('click',e=>{
+    const b=e.target.closest('.idx-row'); if(!b)return;
+    state.category=state.category===b.dataset.cat?'全部':b.dataset.cat; state.page=1; render();
+  });
+
+  $('audience').innerHTML='<option value="全部">适用人群：全部</option>'+AUDIENCES.map(a=>'<option value="'+esc(a)+'">'+esc(a)+'</option>').join('');
+  $('source').innerHTML=SOURCES.map(s=>'<option value="'+esc(s)+'">'+(s==='全部'?'来源：全部':esc(s))+'</option>').join('');
+  $('sort').innerHTML=Object.keys(SORTS).map(k=>'<option value="'+esc(k)+'">'+esc(k)+'</option>').join('');
+  $('swatches').innerHTML=THEMES.map((t,i)=>'<button class="sw'+(i===0?' is-active':'')+'" data-i="'+i+'" title="'+t.name+'" style="background:'+t.accent+'"></button>').join('');
+  $('swatches').addEventListener('click',e=>{
+    const b=e.target.closest('.sw'); if(!b)return;
+    state.theme=+b.dataset.i;
+    document.documentElement.style.setProperty('--accent',THEMES[state.theme].accent);
+    document.documentElement.style.setProperty('--accent-soft',THEMES[state.theme].soft);
+    document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('is-active',x===b));
+  });
+
+  let timer;
+  $('q').addEventListener('input',e=>{clearTimeout(timer);timer=setTimeout(()=>{state.q=e.target.value;state.page=1;render();},140);});
+  $('audience').addEventListener('change',e=>{state.audience=e.target.value;state.page=1;render();});
+  $('source').addEventListener('change',e=>{state.source=e.target.value;state.page=1;render();});
+  $('sort').addEventListener('change',e=>{state.sort=e.target.value;state.page=1;render();});
+  $('showInstall').addEventListener('change',e=>{state.showInstall=e.target.checked;render();});
+  $('density').addEventListener('change',e=>{state.density=e.target.value;$('shell').dataset.density=state.density;});
+  $('pageSize').addEventListener('change',e=>{state.pageSize=+e.target.value;state.page=1;render();});
+  $('reset').addEventListener('click',()=>{
+    Object.assign(state,{q:'',category:'全部',audience:'全部',source:'全部',sort:'星数 高→低',page:1});
+    $('q').value='';$('audience').value='全部';$('source').value='全部';$('sort').value='星数 高→低';
+    render();
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='/' && document.activeElement!==$('q')){e.preventDefault();$('q').focus();}
+  });
+  render();
+}
+
+function render(){
+  const rows=filtered();
+  const pages=Math.max(1,Math.ceil(rows.length/state.pageSize));
+  if(state.page>pages)state.page=pages;
+  const start=(state.page-1)*state.pageSize;
+  const pageRows=rows.slice(start,start+state.pageSize);
+
+  $('res-count').textContent=fmt(rows.length);
+  $('res-total').textContent=fmt(SKILLS.length);
+  $('opt-info').textContent='第 '+state.page+'/'+pages+' 页';
+  document.querySelectorAll('.idx-row').forEach(el=>el.classList.toggle('is-active',el.dataset.cat===state.category));
+  $('chips').innerHTML='<button class="chip'+(state.category==='全部'?' is-active':'')+'" data-cat="全部">全部 <em>'+SKILLS.length+'</em></button>'+
+    CATS.map(c=>'<button class="chip'+(state.category===c.name?' is-active':'')+'" data-cat="'+esc(c.name)+'">'+esc(c.name)+' <em>'+c.count+'</em></button>').join('');
+  $('chips').querySelectorAll('.chip').forEach(el=>el.addEventListener('click',()=>{
+    state.category=state.category===el.dataset.cat?'全部':el.dataset.cat;state.page=1;render();
+  }));
+
+  if(!rows.length){
+    $('grid').innerHTML='<div class="empty"><h3>没有匹配的仓库</h3><p>换个类目、关键词或清除筛选条件试试。</p><button id="empty-reset">清除筛选</button></div>';
+    $('empty-reset').addEventListener('click',()=>$('reset').click());
+  } else {
+    $('grid').innerHTML=pageRows.map(s=>{
+      const topics=(s.topics||[]).slice(0,3);
+      const extra=Math.max(0,(s.topics||[]).length-topics.length);
+      return '<article class="card">'+
+        '<div class="card-top"><span class="rank">No.'+String(s.rank).padStart(2,'0')+'</span>'+
+        '<span class="cat-tag"><i>'+CAT_CODE[s.category]+'</i>'+esc(s.category)+'</span>'+
+        '<span class="aud">'+esc(s.audience)+'</span></div>'+
+        '<h2 class="repo"><a href="'+esc(s.url)+'" target="_blank" rel="noreferrer">'+esc(s.name)+'<span class="arrow">↗</span></a></h2>'+
+        '<p class="desc">'+esc(s.desc||'（仓库未提供描述）')+'</p>'+
+        '<div class="meta-row">'+topics.map(t=>'<span class="topic'+(t.indexOf('skill')>=0?' skill':'')+'">'+esc(t)+'</span>').join('')+
+        (extra?'<span class="topic">+'+extra+'</span>':'')+
+        '<span class="src-badge'+(s.source==='原清单精选'?' orig':'')+'">'+esc(s.source)+'</span></div>'+
+        '<div class="scale-row" title="星数 '+fmt(s.stars)+'"><span class="scale"><span class="scale-fill" style="width:'+s.scale+'%"></span></span>'+
+        '<span class="stars">'+fmt(s.stars)+' ★</span></div>'+
+        (state.showInstall?
+          (s.source!=='原清单精选'?'<div class="install-hint">通用参考命令 · 以仓库 README 为准</div>':'')+
+          '<div class="install"><code title="'+esc(s.install)+'">'+esc(s.install)+'</code>'+
+          '<button class="copy" data-cmd="'+esc(s.install)+'" data-name="'+esc(s.name)+'">复制</button></div>':'')+
+      '</article>';
+    }).join('');
+    $('grid').querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',()=>{
+      const text=btn.dataset.cmd;
+      const done=()=>{btn.textContent='已复制';btn.classList.add('is-done');setTimeout(()=>{btn.textContent='复制';btn.classList.remove('is-done');},1400);};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,()=>fallback(text,done));}
+      else fallback(text,done);
+    }));
+  }
+
+  const win=[];let a=Math.max(1,state.page-2),b=Math.min(pages,a+4);a=Math.max(1,b-4);
+  for(let i=a;i<=b;i++)win.push(i);
+  const btn=(label,p,dis,cur)=>'<button class="pg'+(cur?' cur':'')+'" data-p="'+p+'"'+(dis?' disabled':'')+'>'+label+'</button>';
+  $('pager').innerHTML=btn('«',state.page-1,state.page===1,false)+
+    (a>1?btn('1',1,false,false)+'<span class="info">…</span>':'')+
+    win.map(i=>btn(i,i,false,i===state.page)).join('')+
+    (b<pages?'<span class="info">…</span>'+btn(String(pages),pages,false,false):'')+
+    btn('»',state.page+1,state.page===pages,false)+
+    '<span class="info">第 '+fmt(start+1)+'–'+fmt(Math.min(start+state.pageSize,rows.length))+' 条 / 共 '+fmt(rows.length)+' 条</span>';
+  $('pager').querySelectorAll('.pg').forEach(el=>el.addEventListener('click',()=>{
+    state.page=+el.dataset.p;render();window.scrollTo({top:0,behavior:'smooth'});
+  }));
+}
+function fallback(text,done){
+  const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();
+  try{document.execCommand('copy');done();}catch(e){} document.body.removeChild(t);
+}
+init();
+</script>
+</body>
+</html>
