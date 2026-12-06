@@ -20,6 +20,8 @@ https://michel-yang.github.io/agent-skills-catalog/
 | `static_data_full.html` | 全量静态数据卷备份（零 JavaScript） |
 | `top500_archive.html` | 早期 Top 500 榜单归档 |
 
+> 仓库内 `index.html` 由部署脚本映射自本地 `static_data.html`，两者内容一致；`index_search.html` 映射自本地 `index.html`（交互检索工具）。
+
 ## 数据口径
 
 - **检索式**：6 个 skills 类 topic + 2 个 `in:name,description` 精确短语，共 8 组，按 `stargazers_count` 降序，自适应分页合并去重。
@@ -39,8 +41,8 @@ https://michel-yang.github.io/agent-skills-catalog/
 python build_dataset.py       # GitHub API 抓取（响应缓存于 assets/_cache）
 python refine_dataset.py      # 相关性标记与分类修订
 python clean_and_build.py     # 去噪，生成 assets/skills_clean.json / CSV / data.js
-python build_static_page.py   # 生成 static_data.html
-python deploy_to_github.py    # 推送到本仓库（通过本机 GitHub MCP 代理）
+python build_static_page.py   # 生成 static_data.html（最终版页面）
+python deploy_via_api.py      # 推送到本仓库（经 api.github.com，需 GITHUB_TOKEN 或本机凭据）
 ```
 
 数据文件：`assets/skills_clean.json`、`assets/skills_clean.csv`。

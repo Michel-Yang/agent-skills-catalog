@@ -154,7 +154,7 @@ def main():
         })
         whitelist.append(o["name"])
 
-    # rank + logarithmic star scale (same visual logic as the original app.jsx)
+    # rank + logarithmic star scale (same visual logic as the original zip front-end)
     records.sort(key=lambda r: (-r["stars"], r["name"].lower()))
     vals = [max(r["stars"], 1) for r in records]
     lo, hi = math.log10(min(vals)), math.log10(max(vals))

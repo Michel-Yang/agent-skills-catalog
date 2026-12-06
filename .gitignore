@@ -27,6 +27,9 @@ temp/
 
 # Cache files
 .npm_cache
+__pycache__/
+*.py[cod]
+assets/_cache/
 
 # Agent files
 .agent/

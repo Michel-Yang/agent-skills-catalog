@@ -2,7 +2,7 @@
 """
 Pipeline step 2: tighten relevance labels and re-classify with stricter rules.
 
-Run order: build_dataset.py -> refine_dataset.py -> build_site.py
+Run order: build_dataset.py -> refine_dataset.py -> clean_and_build.py -> build_static_page.py -> deploy_via_api.py
 
 Why this step exists: GitHub topics are maintainer-supplied. Sorting purely by
 stars pulls in high-star projects that merely carry an `agent-skills`-style tag
