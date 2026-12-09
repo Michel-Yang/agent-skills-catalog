@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="GitHub 热门 Agent Skills 清单封面：336 个仓库、17 个类目">
+<title>GitHub 热门 Agent Skills 清单 · 336 个仓库 / 17 个类目</title>
+<defs><pattern id="g" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#dbdad1" stroke-width="1"/></pattern></defs>
+<rect width="1200" height="630" fill="#e5e4db"/><rect width="1200" height="630" fill="url(#g)"/>
+<rect x="60" y="62" width="26" height="26" fill="#d8f24a" stroke="#191c18" stroke-width="2"/>
+<text x="100" y="82" font-family="monospace" font-size="17" letter-spacing="3" fill="#4c534a">STATIC DATA SHEET / 2026</text>
+<text x="58" y="252" font-family="Georgia,serif" font-size="104" font-weight="700" letter-spacing="-2" fill="#191c18">Agent Skills</text>
+<rect x="60" y="272" width="900" height="9" fill="#d8f24a"/>
+<text x="60" y="358" font-family="monospace" font-size="42" letter-spacing="4" fill="#4c534a">GITHUB HOT LIST</text>
+<text x="60" y="446" font-family="monospace" font-size="36" letter-spacing="2" fill="#191c18">336 REPOS / 17 CATEGORIES</text>
+<rect x="1028" y="58" width="112" height="112" fill="#d8f24a" stroke="#191c18" stroke-width="2"/>
+<rect x="0" y="548" width="1200" height="82" fill="#191c18"/>
+<text x="60" y="586" font-family="monospace" font-size="20" letter-spacing="3" fill="#d8f24a">CATEGORY FILTER  *  GITHUB API  *  ZERO CDN</text>
+<text x="60" y="614" font-family="monospace" font-size="15" letter-spacing="2" fill="#e5e4db">DATA SNAPSHOT 2026-12-06</text>
+</svg>

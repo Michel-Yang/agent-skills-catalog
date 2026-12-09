@@ -1,0 +1,31 @@
+# wrangler.toml.example
+# Cloudflare Worker 部署配置模板（复制为 wrangler.toml 后填入真实值，勿提交密钥）
+#
+# 部署步骤：
+#   1. npm i -g wrangler && wrangler login
+#   2. wrangler kv namespace create STATS          # 复制输出的 id 到下方
+#   3. wrangler secret put ANALYTICS_SALT           # 随机长字符串，用于 IP 哈希，务必保密
+#   4. wrangler secret put ADMIN_TOKEN              # 查看明细 / 清空数据的管理令牌
+#   5. wrangler deploy
+#   6. 把 Worker URL（如 https://agent-skills-analytics.<subdomain>.workers.dev）
+#      填入 site_config.py 的 ANALYTICS_ENDPOINT，或设置环境变量 ANALYTICS_ENDPOINT 后
+#      重跑 build_static_page.py / build_seo_assets.py / deploy_via_api.py
+#
+# 注意：ANALYTICS_SALT 与 ADMIN_TOKEN 只能通过 wrangler secret 注入，
+#       绝不要写入本文件、仓库或对话。
+
+name = "agent-skills-analytics"
+main = "analytics-worker.js"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "STATS"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+[vars]
+# 只允许本站调用；多个来源用逗号分隔。留空则不限制（不推荐生产使用）
+ALLOWED_ORIGIN = "https://michel-yang.github.io"
+
+# 可选：把 Worker 部署到就近区域，减少跨境数据传输
+# [placement]
+# mode = "smart"

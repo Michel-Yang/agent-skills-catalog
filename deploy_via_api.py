@@ -19,6 +19,7 @@ import argparse
 import base64
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.error
@@ -36,7 +37,8 @@ R = f"/repos/{OWNER}/{REPO}"
 # 唯一部署清单 = 项目目录整理后的最终版产物（按用途分组）。
 # 脚本会把远端仓库同步为与 FILE_MAP 完全一致（自动删除多余文件），
 # 因此项目目录增删文件后，必须同步修改这里，否则下次部署会误删。
-# 读取统一用文本模式，部署到远端时换行符规范化为 LF。
+# cat/*.html 由 build_seo_assets.py 每周刷新生成，在 read_files() 中动态展开。
+# 文本文件读取时换行符规范化为 LF；二进制文件（og-image.png）以 base64 直传。
 FILE_MAP = [
     # 文档与仓库配置
     ("README.md", "README.md"),
@@ -46,6 +48,11 @@ FILE_MAP = [
     ("static_data.html", "static_data.html"),
     ("static_data_full.html", "static_data_full.html"),  # <noscript> 降级入口
     ("index_search.html", "index.html"),                  # 交互式分类检索页
+    # SEO 资产（sitemap / robots / 分享图）
+    ("sitemap.xml", "sitemap.xml"),
+    ("robots.txt", "robots.txt"),
+    ("og-image.png", "og-image.png"),
+    ("og-image.svg", "og-image.svg"),
     # 数据与核验产物
     ("data.js", "data.js"),
     ("assets/skills_clean.json", "assets/skills_clean.json"),
@@ -60,10 +67,18 @@ FILE_MAP = [
     ("refine_dataset.py", "refine_dataset.py"),
     ("clean_and_build.py", "clean_and_build.py"),
     ("build_static_page.py", "build_static_page.py"),
+    ("build_seo_assets.py", "build_seo_assets.py"),
     ("catalog_template.html", "catalog_template.html"),
     ("styles.css", "styles.css"),
+    ("site_config.py", "site_config.py"),                # SEO / 统计唯一配置源
     ("deploy_via_api.py", "deploy_via_api.py"),
+    # 访问统计后端方案（可选，默认不启用）
+    ("analytics-worker.js", "analytics-worker.js"),
+    ("wrangler.toml.example", "wrangler.toml.example"),
 ]
+
+BINARY_EXTS = (".png", ".jpg", ".jpeg", ".gif", ".ico", ".webp")
+B64_PREFIX = "__RAW_B64__:"
 
 
 def api(method, path, token, body=None):
@@ -104,19 +119,34 @@ def token_from_credential_manager():
 
 
 def read_files():
+    """读取部署清单；动态展开 cat/c-XX.html；二进制文件以 base64 直传。"""
+    entries = list(FILE_MAP)
+    cat_dir = os.path.join(HERE, "cat")
+    if os.path.isdir(cat_dir):
+        for name in sorted(os.listdir(cat_dir)):
+            if re.fullmatch(r"c-\d{2}\.html", name):
+                entries.append((f"cat/{name}", f"cat/{name}"))
+
     out, missing = [], []
-    for remote, local in FILE_MAP:
+    for remote, local in entries:
         path = os.path.join(HERE, local)
         if not os.path.exists(path):
             missing.append(local)
             continue
-        with open(path, "r", encoding="utf-8") as fh:
-            out.append((remote, fh.read()))
+        if local.lower().endswith(BINARY_EXTS):
+            with open(path, "rb") as fh:
+                out.append((remote, B64_PREFIX + base64.b64encode(fh.read()).decode("ascii")))
+        else:
+            with open(path, "r", encoding="utf-8") as fh:
+                out.append((remote, fh.read()))
     out.append((".nojekyll", ""))
     return out, missing
 
 
 def b64(text):
+    """对文本编码；已预编码的二进制内容直接返回其 base64。"""
+    if text.startswith(B64_PREFIX):
+        return text[len(B64_PREFIX):]
     return base64.b64encode(text.encode("utf-8")).decode("ascii")
 
 
@@ -267,8 +297,8 @@ def main():
     files, missing = read_files()
     if missing:
         print("[WARN] 跳过不存在的本地文件：", ", ".join(missing))
-    total = sum(len(c.encode("utf-8")) for _, c in files)
-    print(f"[PUSH] {len(files)} 个文件 / {total:,} bytes，经 api.github.com")
+    payload_chars = sum(len(b64(c)) for _, c in files)
+    print(f"[PUSH] {len(files)} 个文件 / base64 payload {payload_chars:,} chars，经 api.github.com")
     msg = f"deploy: agent skills catalog {datetime.now():%Y-%m-%d %H:%M}"
 
     ok = False

@@ -1,0 +1,7 @@
+# GitHub 热门 Agent Skills 清单 · 爬虫规则
+User-agent: *
+Allow: /
+Disallow: /assets/_cache/
+Disallow: /assets/snapshots/
+
+Sitemap: https://michel-yang.github.io/agent-skills-catalog/sitemap.xml

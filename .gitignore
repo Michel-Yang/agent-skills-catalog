@@ -31,5 +31,10 @@ __pycache__/
 *.py[cod]
 assets/_cache/
 
+# Cloudflare Worker local config (contains secrets — never commit)
+wrangler.toml
+.wrangler/
+.dev.vars
+
 # Agent files
 .agent/
